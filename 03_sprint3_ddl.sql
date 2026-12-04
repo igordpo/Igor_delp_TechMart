@@ -9,8 +9,7 @@ USE db_techmart;
 DELIMITER //
 
 CREATE PROCEDURE sp_aplicar_desconto_categoria(
-    IN p_id_categoria INT,
-    IN p_percentual DECIMAL(5,2)
+    IN p_id_categoria INT,    IN p_percentual DECIMAL(5,2)
 )
 BEGIN
     DECLARE v_qtd_afetados INT DEFAULT 0;
