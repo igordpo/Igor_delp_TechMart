@@ -3,9 +3,9 @@ CREATE DATABASE db_techmart;
 USE db_techmart;
 /* =====================================================================
    HOMOLOGAÇÃO TÉCNICA: TECHMART CORPORATE SYSTEMS (db_techmart)
-   CANDIDATO(A): [Igor Del Passo Oliveira]
-   TURMA: [2º E.M] | DATA: [09/12/2026]
-   ARQUIVO: [Ex: 01_sprint1_ddl.sql]
+   CANDIDATO(A): Igor Del Passo Oliveira
+   TURMA: 2º E.M | DATA: 09/12/2026
+   ARQUIVO: 01_sprint1_ddl.sql
    ===================================================================== */
 
 -- 1. Tabela de Regiões
@@ -89,7 +89,7 @@ CREATE TABLE itens_pedido (
     id_pedido INT NOT NULL,
     id_produto INT NOT NULL,
     quantidade INT NOT NULL,
-    preco_unitario_venda DECIMAL(10, 2) NOT NULL,
+    preco_unitario_venda DECIMAL(10, 2) NOT NULL DEFAULT 0.00, -- Permite omissão no INSERT para a trigger preencher
     CONSTRAINT fk_item_pedido FOREIGN KEY (id_pedido) REFERENCES pedidos(id_pedido),
     CONSTRAINT fk_item_produto FOREIGN KEY (id_produto) REFERENCES produtos(id_produto)
 );
